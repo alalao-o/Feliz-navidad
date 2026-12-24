@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Una carta para ustedes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,sans-serif;font-size:18px;line-height:1.75;color:#fff6e6;background:#0d2b26;transition:background-color 1.4s ease;overflow-x:hidden}
+body.cerrado{overflow:hidden}
+body[data-tono="sheyla"]{background:#5a1526}
+body[data-tono="pepe"]{background:#123f32}
+body[data-tono="emir"]{background:#1b2458}
+body[data-tono="final"]{background:#0d2b26}
+h1,h2{font-family:Fraunces,serif;font-weight:600;line-height:1.15}
+button,a.boton{font:700 17px Nunito,sans-serif;border:0;border-radius:12px;padding:13px 22px;background:#f6c667;color:#3b2503;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s}
+button:active,a.boton:active{transform:scale(.96)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#nieve,#confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#nieve{z-index:25}
+#confeti{z-index:30}
+
+/* Sobre */
+#intro{position:fixed;inset:0;z-index:20;background:#0d2b26;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px;padding:24px;text-align:center;transition:opacity 1s ease,transform 1.2s ease,visibility 0s 1.2s}
+#intro.fuera{opacity:0;transform:scale(1.25);visibility:hidden}
+#intro h1{font-size:clamp(30px,8vw,48px)}
+.sobre{position:relative;width:290px;height:190px;perspective:900px;animation:flotar 3.5s ease-in-out infinite}
+.atras,.frente,.solapa{position:absolute;inset:0}
+.atras{background:#8f2438;border-radius:8px}
+.carta-mini{position:absolute;left:18px;right:18px;top:14px;height:160px;z-index:2;background:#fff6e6;color:#5a1526;border-radius:6px;padding-top:26px;font:italic 21px Fraunces,serif;transition:transform 1s .55s cubic-bezier(.2,.8,.2,1)}
+.frente{z-index:3;background:#c23a50;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:8px}
+.solapa{z-index:4;background:#d9546a;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s}
+.abierto .solapa{transform:rotateX(180deg);z-index:1}
+.abierto .carta-mini{transform:translateY(-105px)}
+@keyframes flotar{50%{transform:translateY(-9px)}}
+
+/* Página */
+main{position:relative;z-index:2}
+.portada{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 24px}
+.portada h1{font-size:clamp(42px,12vw,84px)}
+.portada p{margin-top:18px;font-size:20px}
+.luces{position:absolute;top:0;left:0;width:100%;height:70px}
+.luces circle{animation:brillo 2s infinite alternate}
+.luces circle:nth-child(even){animation-delay:1s}
+@keyframes brillo{from{opacity:.3}to{opacity:1}}
+.baja{margin-top:52px;animation:flotar 2s infinite}
+section{padding:80px 20px}
+.hoja{max-width:640px;margin:auto;background:#fff8ea;color:#3a2420;border-radius:14px;padding:38px 26px}
+.hoja h2{font-size:clamp(32px,9vw,46px);margin-bottom:20px}
+.hoja p+p{margin-top:18px}
+#sheyla h2{color:#8f2438}
+#pepe h2{color:#1b5c48}
+#emir h2{color:#33409a}
+.foto{max-width:640px;margin:0 auto 30px}
+.foto img{display:block;width:100%;max-height:480px;object-fit:cover;border-radius:14px}
+.album{width:100%;max-width:640px;margin:0 auto 50px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.album .foto{margin:0}
+.album img{height:220px}
+
+/* Transiciones al bajar */
+.ap{opacity:0;transform:translateY(45px);filter:blur(7px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter 1s ease}
+.foto.ap{transform:translateY(45px) rotate(-3deg) scale(.95)}
+.ap.ver{opacity:1;transform:none;filter:none}
+
+/* Rasca y gana */
+.regalo{max-width:640px;margin:34px auto 0;display:grid;gap:24px;align-items:center;text-align:center}
+.regalo h3{font:600 27px/1.3 Fraunces,serif}
+.ticket{position:relative;height:190px;border-radius:14px;overflow:hidden;background:#fff8ea;color:#1b2458}
+.premio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px}
+#codigo{font:700 clamp(15px,4.6vw,20px) monospace;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+#rasca{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
+#rasca.listo{opacity:0;pointer-events:none}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.acciones[hidden],#sinRascar[hidden]{display:none}
+#sinRascar{background:none;color:#fff6e6;text-decoration:underline;font-size:15px}
+@media(min-width:640px){.regalo{grid-template-columns:1fr 1.25fr}.acciones,#sinRascar{grid-column:1/-1}}
+.final{text-align:center;min-height:75vh;display:flex;flex-direction:column;justify-content:center}
+.final h2{font-size:clamp(38px,11vw,68px)}
+.final p{margin-top:18px}
+.nombre{display:block;font:italic 34px/1.4 Fraunces,serif}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body class="cerrado" data-tono="final">
+<canvas id="nieve" aria-hidden="true"></canvas>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<div id="intro">
+  <h1>Llegó una carta desde Perú</h1>
+  <div class="sobre" id="sobre" aria-hidden="true">
+    <div class="atras"></div>
+    <div class="carta-mini">Para ustedes</div>
+    <div class="frente"></div>
+    <div class="solapa"></div>
+  </div>
+  <button id="abrir">Abrir la carta</button>
+</div>
+
+<main id="pagina" inert>
+  <header class="portada" data-fondo="final">
+    <svg class="luces" viewBox="0 0 400 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <path d="M0 10Q100 65 200 22T400 14" fill="none" stroke="#5b8f80" stroke-width="2"/>
+      <g fill="#f6c667"><circle cx="30" cy="25" r="5"/><circle cx="80" cy="38" r="5"/><circle cx="130" cy="38" r="5"/><circle cx="180" cy="28" r="5"/><circle cx="230" cy="14" r="5"/><circle cx="280" cy="6" r="5"/><circle cx="330" cy="6" r="5"/><circle cx="380" cy="10" r="5"/></g>
+    </svg>
+    <h1>Sheyla, Pepe y Emir</h1>
+    <p>Hay un mensaje para cada uno</p>
+    <div class="baja" aria-hidden="true">↓</div>
+  </header>
+
+  <section id="sheyla" data-fondo="sheyla">
+    <figure class="foto ap"><img src="foto1.jpg" alt="Foto familiar" onerror="this.parentNode.remove()"></figure>
+    <article class="hoja ap">
+      <h2>Señora Sheyla</h2>
+      <p class="ap">Señora Sheyla, le quiero desear una feliz navidad junto con Pepe, Emir y sus amigos. Le quiero agradecer por darme la bienvenida a su familia y por ser un refugio para mí, porque cuando juego con el Emir o converso con ustedes me siento más animado.</p>
+      <p class="ap">Me gusta la calidez de su familia y espero experimentarla pronto en persona. Yo la quiero y la aprecio mucho, tanto por permitirme estar con María Paula y también por aconsejarme en algunos problemas.</p>
+      <p class="ap">Usted es una mujer muy fuerte y amable, tanto así que a veces usted me motiva a seguir adelante y esforzarme, así que le agradezco por todo.</p>
+    </article>
+  </section>
+
+  <section id="pepe" data-fondo="pepe">
+    <figure class="foto ap"><img src="foto2.jpg" alt="Foto familiar" onerror="this.parentNode.remove()"></figure>
+    <article class="hoja ap">
+      <h2>Señor Pepe</h2>
+      <p class="ap">Señor Pepe, le deseo igualmente unas felices fiestas, y aunque no hemos hablado mucho más allá de un par de frases, yo me preocupo por su aprobación y por dar una buena imagen ante usted, principalmente cuidando y protegiendo a María Paula, jugando, acompañando y enseñando al Emir que es ya mi amigo, y respetando y valorando a la señora Sheyla.</p>
+      <p class="ap">María me cuenta que usted es una persona ejemplar y que se preocupa y quiere mucho a su familia, por lo que sé que usted es un hombre muy bueno. Gracias igualmente por dejarme entrar a su hogar y compartir con ustedes.</p>
+    </article>
+  </section>
+
+  <section id="emir" data-fondo="emir">
+    <figure class="foto ap"><img src="foto3.jpg" alt="Foto familiar" onerror="this.parentNode.remove()"></figure>
+    <article class="hoja ap">
+      <h2>El Emir 😳</h2>
+      <p class="ap">¿Cómo estás? Espero que la estés pasando bien con tu papá, tu mamá y tus amigos, perdón por no jugar últimamente contigo 😔 es que estuve ocupado, pero ya pronto jugaremos juntos, con o sin María Paula xd</p>
+      <p class="ap">Eres un buen niño, me caes muy bien y espero que también me consideres tu amigo 🧐 ya algún día iremos con María y nos enseñarás el lago y otros lugares para poder jugar, pásala bonito Emir.</p>
+    </article>
+    <div class="regalo ap">
+      <h3>Emir te tengo un regalo 😳 rasca la pantalla y mira!</h3>
+      <div class="ticket">
+        <div class="premio" id="premio" aria-hidden="true"><strong>¡Ganaste Robux!</strong><span id="codigo">RIUWEVVFUY4MCAWXHC</span></div>
+        <canvas id="rasca" aria-hidden="true"></canvas>
+      </div>
+      <button id="sinRascar">Mostrar sin rascar</button>
+      <div class="acciones" id="acciones" hidden>
+        <button id="copiar">Copiar código</button>
+        <a class="boton" href="https://www.roblox.com/redeem" target="_blank" rel="noopener">Canjear en Roblox</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" data-fondo="final">
+    <div class="album">
+      <figure class="foto ap"><img src="foto4.jpg" alt="Foto familiar" onerror="this.parentNode.remove()"></figure>
+      <figure class="foto ap"><img src="foto5.jpg" alt="Foto familiar" onerror="this.parentNode.remove()"></figure>
+    </div>
+    <h2 class="ap">¡Feliz Navidad!</h2>
+    <p class="ap">Con mucho cariño, desde Perú<span class="nombre">Jesús B</span></p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Abrir el sobre
+$("abrir").onclick = () => {
+  $("abrir").disabled = true;
+  $("sobre").classList.add("abierto");
+  setTimeout(() => {
+    $("intro").classList.add("fuera");
+    $("pagina").inert = false;
+    document.body.classList.remove("cerrado");
+    observar();
+  }, quieto ? 0 : 1900);
+};
+
+// Aparición de elementos y cambio de color
+function observar() {
+  const ver = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("ver"); ver.unobserve(e.target); }
+  }), {threshold: .12});
+  document.querySelectorAll(".ap").forEach(e => ver.observe(e));
+  const fondo = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) document.body.dataset.tono = e.target.dataset.fondo;
+  }), {rootMargin: "-49% 0px -49% 0px"});
+  document.querySelectorAll("[data-fondo]").forEach(e => fondo.observe(e));
+}
+
+// Nieve
+const nieve = $("nieve"), nx = nieve.getContext("2d");
+const copos = Array.from({length: 55}, () => ({x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, v: .0005 + Math.random() * .001}));
+function medir() {
+  for (const c of [nieve, $("confeti")]) { c.width = innerWidth; c.height = innerHeight; }
+}
+function nevar(t) {
+  nx.clearRect(0, 0, nieve.width, nieve.height);
+  nx.fillStyle = "rgba(255,255,255,.6)";
+  for (const c of copos) {
+    c.y = c.y > 1.02 ? -.02 : c.y + c.v;
+    nx.beginPath();
+    nx.arc(c.x * nieve.width + Math.sin(t / 1300 + c.r * 9) * 14, c.y * nieve.height, c.r, 0, 7);
+    nx.fill();
+  }
+  requestAnimationFrame(nevar);
+}
+medir();
+addEventListener("resize", medir);
+if (!quieto) requestAnimationFrame(nevar);
+
+// Rasca y gana
+const rasca = $("rasca"), rx = rasca.getContext("2d", {willReadFrequently: true});
+let empezado = false, revelado = false, previo = null, trazos = 0;
+function pintar() {
+  if (empezado || revelado) return;
+  const w = rasca.width = rasca.offsetWidth, h = rasca.height = rasca.offsetHeight;
+  rx.fillStyle = "#b9c0d6";
+  rx.fillRect(0, 0, w, h);
+  rx.fillStyle = "#d6dbea";
+  for (let x = 14; x < w; x += 34) for (let y = 14; y < h; y += 34) {
+    rx.beginPath(); rx.arc(x, y, 4, 0, 7); rx.fill();
+  }
+  rx.fillStyle = "#1b2458";
+  rx.font = "bold 25px Nunito, sans-serif";
+  rx.textAlign = "center";
+  rx.fillText("Rasca aquí 🎁", w / 2, h / 2 + 8);
+}
+pintar();
+addEventListener("resize", pintar);
+const punto = e => {
+  const b = rasca.getBoundingClientRect();
+  return {x: (e.clientX - b.left) * rasca.width / b.width, y: (e.clientY - b.top) * rasca.height / b.height};
+};
+function raspar(e) {
+  const p = punto(e);
+  rx.globalCompositeOperation = "destination-out";
+  rx.lineWidth = 42;
+  rx.lineCap = "round";
+  rx.beginPath();
+  rx.moveTo(previo.x, previo.y);
+  rx.lineTo(p.x + .1, p.y);
+  rx.stroke();
+  previo = p;
+  if (++trazos % 8 === 0) revisar();
+}
+function revisar() {
+  if (revelado) return;
+  const d = rx.getImageData(0, 0, rasca.width, rasca.height).data;
+  let libres = 0, total = 0;
+  for (let i = 3; i < d.length; i += 64) { total++; if (d[i] < 100) libres++; }
+  if (libres / total > .48) revelar();
+}
+rasca.addEventListener("pointerdown", e => {
+  empezado = true;
+  rasca.setPointerCapture(e.pointerId);
+  previo = punto(e);
+  raspar(e);
+});
+rasca.addEventListener("pointermove", e => { if (previo) raspar(e); });
+for (const ev of ["pointerup", "pointercancel"]) rasca.addEventListener(ev, () => {
+  if (previo) revisar();
+  previo = null;
+});
+$("sinRascar").onclick = revelar;
+function revelar() {
+  if (revelado) return;
+  revelado = true;
+  rasca.classList.add("listo");
+  $("premio").removeAttribute("aria-hidden");
+  $("sinRascar").hidden = true;
+  $("acciones").hidden = false;
+  if (!quieto) lanzarConfeti();
+}
+
+// Copiar
+$("copiar").onclick = async () => {
+  let ok = false;
+  try { await navigator.clipboard.writeText($("codigo").textContent); ok = true; }
+  catch {
+    const s = getSelection(), r = document.createRange();
+    r.selectNodeContents($("codigo"));
+    s.removeAllRanges();
+    s.addRange(r);
+    ok = document.execCommand("copy");
+  }
+  $("copiar").textContent = ok ? "¡Copiado!" : "Mantén presionado el código";
+  setTimeout(() => $("copiar").textContent = "Copiar código", 2500);
+};
+
+// Confeti
+function lanzarConfeti() {
+  const c = $("confeti"), x = c.getContext("2d"), colores = ["#f6c667", "#d9546a", "#6fd1ae", "#8c9bff"];
+  const ps = Array.from({length: 130}, (_, i) => ({x: c.width / 2, y: c.height * .55, vx: (Math.random() - .5) * 15, vy: -6 - Math.random() * 13, g: Math.random() * 6, c: colores[i % 4]}));
+  let n = 0;
+  (function paso() {
+    x.clearRect(0, 0, c.width, c.height);
+    if (n++ > 170) return;
+    for (const p of ps) {
+      p.x += p.vx; p.y += p.vy; p.vy += .35; p.vx *= .985; p.g += .15;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.g);
+      x.fillStyle = p.c; x.fillRect(-5, -3, 10, 6); x.restore();
+    }
+    requestAnimationFrame(paso);
+  })();
+}
+</script>
+</body>
+</html>
